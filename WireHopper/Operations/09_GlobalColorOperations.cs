@@ -16,9 +16,18 @@ namespace WireHopper
         private static bool _saved = false;
 
         // File path for cached defaults
-        private static readonly string CachePath =
-        Path.Combine(Path.GetDirectoryName(typeof(GlobalColorOperations).Assembly.Location),
-                     "DefaultWireColors.json");
+        private static readonly string CachePath = ResolveCachePath();
+
+        private static string ResolveCachePath()
+        {
+            // Grasshopper's settings folder is user-writable on both Windows and macOS;
+            // the plug-in's install folder may not be (e.g. inside a package or app bundle).
+            string dir = null;
+            try { dir = Grasshopper.Folders.SettingsFolder; } catch { }
+            if (string.IsNullOrEmpty(dir))
+                dir = Path.GetDirectoryName(typeof(GlobalColorOperations).Assembly.Location);
+            return Path.Combine(dir, "WireHopper", "DefaultWireColors.json");
+        }
 
         // Helper class for JSON serialization
         private class WireCacheData

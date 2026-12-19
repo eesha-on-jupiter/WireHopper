@@ -36,3 +36,23 @@ Clean wires by
 Store multiple **wire states** per Grasshopper document.  
 Restore, update your saved wire layouts when reopening a file.  
 Ideal for comparing alternate graph views or debugging stages
+
+
+## Rhino 9 / macOS
+
+WireHopper builds for `net8.0` (Rhino 8 and Rhino 9, Mac and Windows) and `net48` (Rhino 7, Rhino 8 in `/netfx` mode).
+
+Build (any OS, .NET 8+ SDK):
+
+```
+cd WireHopper
+dotnet build -c Release
+```
+
+Install on Mac: copy `bin/Release/net8.0/WireHopper.gha` into
+`~/Library/Application Support/McNeel/Rhinoceros/9.0/Plug-ins/Grasshopper (b45a29b1-4343-4035-989e-044e8580d9cf)/Libraries/`
+(or use Grasshopper → File → Special Folders → Components Folder), then restart Rhino.
+
+Porting notes: SDK references come from the `Grasshopper` NuGet package instead of `C:\Program Files` paths;
+icons are embedded PNGs (no WinForms `.resx` binary serialization); WinForms message boxes were replaced with Eto;
+unused WPF imports were removed; the colour cache lives in Grasshopper's settings folder.

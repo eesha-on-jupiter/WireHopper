@@ -6,7 +6,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace WireHopper
 {
@@ -56,15 +55,15 @@ namespace WireHopper
             Instances.ActiveCanvas?.Refresh();
 
             if (wiresChanged > 0)
-                MessageBox.Show($"{wiresChanged} wires changed (>{maxLength}px)",
+                Eto.Forms.MessageBox.Show($"{wiresChanged} wires changed (>{maxLength}px)",
                                 "WireHopper",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Information);
+                                Eto.Forms.MessageBoxButtons.OK,
+                                Eto.Forms.MessageBoxType.Information);
             else
-                MessageBox.Show($"No wires longer than {maxLength}px were found.",
+                Eto.Forms.MessageBox.Show($"No wires longer than {maxLength}px were found.",
                                 "WireHopper",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Information);
+                                Eto.Forms.MessageBoxButtons.OK,
+                                Eto.Forms.MessageBoxType.Information);
         }
 
         private static void CheckAndHideLongConnections(IGH_Param param, double maxLength, WireOperations.WireMode mode, ref int WiresChanged)

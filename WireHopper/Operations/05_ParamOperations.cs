@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace WireHopper
 {
@@ -69,15 +68,15 @@ namespace WireHopper
             }
 
             if (wiresChanged > 0)
-                MessageBox.Show($"{wiresChanged} wires updated for the {group} parameter group)",
+                Eto.Forms.MessageBox.Show($"{wiresChanged} wires updated for the {group} parameter group)",
                                 "WireHopper",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Information);
+                                Eto.Forms.MessageBoxButtons.OK,
+                                Eto.Forms.MessageBoxType.Information);
             else
-                MessageBox.Show($"No matching wires were found for the {group} parameter group..",
+                Eto.Forms.MessageBox.Show($"No matching wires were found for the {group} parameter group..",
                                 "WireHopper",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Information);
+                                Eto.Forms.MessageBoxButtons.OK,
+                                Eto.Forms.MessageBoxType.Information);
         }
     }
 }
