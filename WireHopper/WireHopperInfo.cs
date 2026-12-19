@@ -10,7 +10,8 @@ namespace WireHopper
         public override string Name => "WireHopper";
 
         //Return a 24x24 pixel bitmap to represent this GHA library.
-        public override Bitmap Icon => null;
+        public override Bitmap Icon => _icon ?? (_icon = Resources.WireHopper == null ? null : new Bitmap(Resources.WireHopper, 24, 24));
+        private static Bitmap _icon;
 
         //Return a short string describing the purpose of this GHA library.
         public override string Description => "A Grasshopper plugin for managing, visualizing, and cleaning wires.";
@@ -24,7 +25,7 @@ namespace WireHopper
         public override string AuthorContact => "toeesha@gmail.com";
 
         //Return a string representing the version.  This returns the same version as the assembly.
-        public override string AssemblyVersion => 1.0.0;
+        public override string AssemblyVersion => "1.0.0";
     }
 
 }

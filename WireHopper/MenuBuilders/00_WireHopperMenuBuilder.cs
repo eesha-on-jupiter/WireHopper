@@ -1,6 +1,4 @@
-﻿using Eto.Forms;
-using Eto.IO;
-using Grasshopper;
+﻿using Grasshopper;
 using Grasshopper.Kernel;
 using System;
 using System.Collections.Generic;
@@ -8,7 +6,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Windows.Media;
 using WireHopper.Menu;
 using WireHopper.MenuBuilders;
 using WireHopper.Operations;
